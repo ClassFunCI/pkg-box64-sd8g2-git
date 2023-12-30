@@ -1,11 +1,11 @@
 # Maintainer: Bart De Vries <bart at mogwai dot be>
 
-_pkgname=box64
+_pkgname=box64-sd8g2
 pkgname=${_pkgname}-git
-pkgver=v0.2.2.r2.g706ebc39
+pkgver=v0.2.6.r62.gdba6a883
 pkgrel=1
 pkgdesc='Linux Userspace x86_64 Emulator with a twist'
-arch=('x86_64' 'aarch64' 'riscv64')
+arch=('aarch64')
 url='https://github.com/ptitSeb/box64'
 license=('MIT')
 install="box64-git.install"
@@ -29,16 +29,7 @@ build() {
     if [[ $CARCH == "aarch64" ]]; then 
         cmake -B build -S . \
               -DARM_DYNAREC=ON \
-              -DCMAKE_BUILD_TYPE=RelWithDebInfo \
-              -DCMAKE_INSTALL_PREFIX=/usr
-    elif [[ $CARCH == "x86_64" ]]; then
-        cmake -B build -S . \
-              -DLD80BITS=1 -DNOALIGN=1 \
-              -DCMAKE_BUILD_TYPE=RelWithDebInfo \
-              -DCMAKE_INSTALL_PREFIX=/usr
-    elif [[ $CARCH == "riscv64" ]]; then
-        cmake -B build -S . \
-              -DRV64=1 \
+              -DSD8G2=ON \
               -DCMAKE_BUILD_TYPE=RelWithDebInfo \
               -DCMAKE_INSTALL_PREFIX=/usr
     fi
@@ -48,10 +39,6 @@ build() {
 package() {
     cd ${_pkgname}/build
     if [[ $CARCH == "aarch64" ]]; then
-      make DESTDIR=${pkgdir} install
-    elif [[ $CARCH == "x86_64" ]]; then
-      install -Dm755 box64 -t "${pkgdir}/usr/bin/"
-    elif [[ $CARCH == "riscv64" ]]; then
       make DESTDIR=${pkgdir} install
     fi
 
