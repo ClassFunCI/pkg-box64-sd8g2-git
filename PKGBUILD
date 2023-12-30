@@ -1,7 +1,7 @@
 # Maintainer: Bart De Vries <bart at mogwai dot be>
 
-_pkgname=box64-sd8g2
-pkgname=${_pkgname}-git
+_pkgname=box64
+pkgname=${_pkgname}-sd8g2-git
 pkgver=v0.2.6.r62.gdba6a883
 pkgrel=1
 pkgdesc='Linux Userspace x86_64 Emulator with a twist'
