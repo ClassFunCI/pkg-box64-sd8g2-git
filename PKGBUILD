@@ -14,7 +14,7 @@ depends=('gcc-libs')
 makedepends=('git' 'cmake' 'python')
 provides=(box64)
 conflicts=(box64)
-source=("git+https://github.com/ptitSeb/box64.git#branch=main"
+source=("git+https://gitea.classfun.cn:4443/mirrors/box64.git#branch=main"
         "box64-git.install")
 sha256sums=('SKIP'
             '7e94518dbd11121f150a51b64f4c0ec11f844a83f7b15205d28c1de63de699f2')
